@@ -1,0 +1,39 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: xiwu-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: fastapi
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chroma:
+    image: chromadb/chroma:1.5.9          # 固定版本，避免 latest 漂移
+    container_name: xiwu-chroma
+    restart: unless-stopped
+    ports:
+      - "8002:8000"             # 宿主机 8002 → 容器 8000
+    volumes:
+      - ./chroma-data:/data                # v1.x 镜像持久化路径是 /data
+    environment:
+      - CHROMA_CORS_ALLOW_ORIGINS=["*"]    # 按需收紧，开发期可先用 *
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8000'"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s

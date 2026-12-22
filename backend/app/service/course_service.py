@@ -1,0 +1,94 @@
+from sqlalchemy import or_
+from sqlalchemy.orm import Session
+
+from sqlalchemy.exc import IntegrityError
+from app.models.course import Course
+from app.models.schedule import Schedule
+from app.schemas.course import CourseCreateRequest, CourseResponse, CourseUpdateRequest
+from app.common.exceptions import BusinessException
+
+
+def list_courses(db: Session, keywords: str | None = None) -> list[CourseResponse]:
+    """课程列表"""
+    query = db.query(Course)
+    if keywords and keywords.strip():
+        kw = f"%{keywords.strip()}%"
+        query = query.filter(
+            or_(
+                Course.name.ilike(kw),
+                Course.code.ilike(kw),
+                Course.description.ilike(kw),
+            )
+        )
+    rows = query.order_by(Course.id.desc()).all()
+    return [CourseResponse.model_validate(row) for row in rows]
+
+def create_course(db: Session, data: CourseCreateRequest) -> CourseResponse:
+    """新增课程"""
+    if not data.code.strip():
+        raise BusinessException(message="课程编码必传")
+    exist = db.query(Course).filter(Course.code == data.code.strip()).first()
+    if exist:
+        raise BusinessException(message="课程编码已存在")
+    course = Course(
+        name=data.name.strip(),
+        code=data.code.strip(),
+        teacher=(data.teacher or "").strip() or None,
+        credit=data.credit,
+        description=(data.description or "").strip() or None,
+        status=data.status if data.status in (0, 1) else 1,
+    )
+    db.add(course)
+    db.commit()
+    db.refresh(course)
+    return CourseResponse.model_validate(course)
+
+def update_course(db: Session, course_id: int, data: CourseUpdateRequest) -> CourseResponse:
+    """更新课程"""
+    row = db.query(Course).filter(Course.id == course_id).first()
+    if not row:
+        raise BusinessException(message="课程不存在")
+    payload = data.model_dump(exclude_none=True)
+    if "name" in payload:
+        payload["name"] = payload["name"].strip()
+    if "code" in payload:
+        code = payload["code"].strip()
+        conflict = (
+            db.query(Course).filter(Course.code == code, Course.id != course_id).first()
+        )
+        if conflict:
+            raise BusinessException("课程编号已存在")
+        payload["code"] = code
+    if "description" in payload:
+        payload["description"] = payload["description"].strip()
+    if "teacher" in payload:
+        payload["teacher"] = payload["teacher"].strip() or None
+
+    for field, value in payload.items():
+        setattr(row, field, value)
+
+    db.commit()
+    db.refresh(row)
+    return CourseResponse.model_validate(row)
+
+def delete_course(db: Session, course_id: int) -> None:
+    """删除课程"""
+    row = db.query(Course).filter(Course.id == course_id).first()
+    if not row:
+        raise BusinessException(message="课程不存在")
+
+    # 友好预检查：先查 schedule 是否引用该课程
+    linked = db.query(Schedule.id).filter(Schedule.course_id == course_id).first()
+    if linked:
+        raise BusinessException(message="该课程已关联课表，无法删除")
+
+    try:
+        db.delete(row)
+        db.commit()
+    except IntegrityError as e:
+        # 兜底：预检查没拦住（并发写入等），由数据库层拦下
+        db.rollback()
+        if "foreign key" in str(e.orig).lower():
+            raise BusinessException(message="该课程已关联课表，无法删除")
+        raise
+
