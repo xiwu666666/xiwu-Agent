@@ -146,7 +146,6 @@ const toolLabels = {
 
 const question = ref('')
 const messages = ref([{ ...GREETING }])
-const history = ref([])
 const sending = ref(false)
 const messageBox = ref(null)
 
@@ -174,7 +173,6 @@ async function scrollToBottom() {
 function resetToGreeting() {
   currentConversationId.value = null
   currentTitle.value = '课程助手'
-  history.value = []
   messages.value = [{ ...GREETING }]
 }
 
@@ -203,7 +201,6 @@ async function openConversation(id) {
     status: '',
     steps: []
   }))
-  history.value = records.map((item) => ({ role: item.role, content: item.content }))
   drawerVisible.value = false
   scrollToBottom()
 }
@@ -236,7 +233,6 @@ function handleDeleteConversation(conv) {
 async function send() {
   const text = question.value.trim()
   if (sending.value || !text) return
-  const previousHistory = history.value.map((item) => ({ ...item }))
   messages.value.push({ role: 'user', content: text })
   messages.value.push({ role: 'assistant', content: '', status: '正在连接', steps: [] })
   const reply = messages.value[messages.value.length - 1]
@@ -246,7 +242,7 @@ async function send() {
 
   try {
     await streamChat(
-      { question: text, history: previousHistory, conversation_id: currentConversationId.value },
+      { question: text, conversation_id: currentConversationId.value },
       (event) => {
         const label = toolLabels[event.name] || event.name
         if (event.type === 'status') {
@@ -263,10 +259,15 @@ async function send() {
         } else if (event.type === 'done') {
           reply.content = event.answer
           reply.status = ''
-          history.value.push(
-            { role: 'user', content: text },
-            { role: 'assistant', content: event.answer }
-          )
+          if (event.trace?.steps?.length) {
+            reply.steps = reply.steps.concat(
+              event.trace.steps.map((step) => {
+                const label = toolLabels[step.name] || step.name
+                const kind = step.type === 'tool' ? '工具' : '模型'
+                return `${kind} ${label}：${step.duration_ms}ms`
+              })
+            )
+          }
           if (event.conversation_id) {
             currentConversationId.value = event.conversation_id
             loadConversations()

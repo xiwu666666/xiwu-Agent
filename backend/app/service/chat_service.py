@@ -49,6 +49,29 @@ def list_messages(db: Session, user_id: int, conversation_id: int) -> list[ChatR
     return [ChatRecordResponse.model_validate(row) for row in rows]
 
 
+def load_history_for_agent(
+        db: Session,
+        user_id: int,
+        conversation_id: int,
+        max_turns: int,
+) -> list[dict]:
+    """按会话 ID 读取历史供模型使用，滑动窗口只保留最近 max_turns 轮。
+
+    记录按「用户、助手」成对写入，最新一条是助手回复，因此从末尾截取
+    max_turns * 2 条即可得到完整的最近若干轮，避免历史无限增长撑爆上下文。
+    """
+    _get_owned_conversation(db, user_id, conversation_id)
+    rows = (
+        db.query(ChatRecord)
+        .filter(ChatRecord.conversation_id == conversation_id)
+        .order_by(ChatRecord.id.asc())
+        .all()
+    )
+    if max_turns and max_turns > 0 and len(rows) > max_turns * 2:
+        rows = rows[-(max_turns * 2):]
+    return [{"role": row.role, "content": row.content} for row in rows]
+
+
 def delete_conversation(db: Session, user_id: int, conversation_id: int) -> None:
     """删除本人某个会话及其全部消息。"""
     conv = _get_owned_conversation(db, user_id, conversation_id)

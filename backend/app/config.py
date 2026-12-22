@@ -28,6 +28,19 @@ class Settings(BaseSettings):
     CHROMA_HOST: str = "127.0.0.1"
     CHROMA_PORT: int = 8002
 
+    # 对话历史按会话 ID 从后端读取，滑动窗口只保留最近 N 轮（每轮=一问一答）。
+    HISTORY_MAX_TURNS: int = 8
+
+    # 工具调用超时与重试：只读工具限次重试，写工具只超时不重试。
+    TOOL_TIMEOUT_SECONDS: int = 60
+    TOOL_RETRY_COUNT: int = 2
+    TOOL_READ_ONLY_NAMES: str = "get_my_schedules,search_course_docs"
+
+    # RAG 混合检索：先各取候选，再用倒数排名融合（RRF）重排后取前 N。
+    RAG_CANDIDATE_K: int = 10
+    RAG_TOP_K: int = 3
+    RAG_RRF_K: int = 60
+
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env", env_file_encoding="utf-8"
     )

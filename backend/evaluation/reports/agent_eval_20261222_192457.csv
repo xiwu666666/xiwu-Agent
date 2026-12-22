@@ -1,0 +1,29 @@
+﻿id,category,question,status,expected_tools,actual_tools,tool_exact_match,chat_latency_ms,retrieval_ok,retrieval_matched,retrieval_item_count,retrieval_sources,retrieval_latency_ms,retrieval_baseline_ok,retrieval_baseline_matched,retrieval_baseline_item_count,retrieval_baseline_sources,answer,error
+S01,schedule,帮我查询今天的课表。,passed,get_my_schedules,get_my_schedules,True,2584.9,,,,,,,,,,"今天（2026-12-22）的课表如下：
+
+| 日期 | 节次 | 课程 | 地点 |
+|---|---|---|---|
+| 2026-12-22 | 1-2节 | 数据结构 | A408 |
+| 2026-12-22 | 5-6节 | 高等数学 | S332 |
+
+今天共有 2 门课。",
+S02,schedule,我明天有哪些课？,passed,get_my_schedules,get_my_schedules,True,2112.03,,,,,,,,,,"明天（2026-12-23，周三）你共有 4 节课：
+
+| 节次 | 课程 | 地点 |
+|---|---|---|
+| 1-2节 | 线性代数 | D105 |
+| 3-4节 | 大学英语 | A202 |
+| 5-6节 | 大学英语 | S332 |
+| 7-8节 | 数据结构 | D105 |
+
+注意：大学英语当天有两个时段，地点不同（A202 和 S332），请留意别走错教室。",
+S03,schedule,查一下这周三我有什么课程。,passed,get_my_schedules,get_my_schedules,True,2153.15,,,,,,,,,,"这周三（2026-12-23）你共有 4 节课程安排：
+
+| 节次 | 课程 | 地点 |
+|---|---|---|
+| 1-2节 | 线性代数 | D105 |
+| 3-4节 | 大学英语 | A202 |
+| 5-6节 | 大学英语 | S332 |
+| 7-8节 | 数据结构 | D105 |
+
+注意：大学英语当天有两节，地点不同（3-4节在 A202，5-6节在 S332），别走错教室。",

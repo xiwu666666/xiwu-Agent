@@ -1,0 +1,116 @@
+{
+  "summary": {
+    "created_at": "2026-12-22T19:24:57+08:00",
+    "base_url": "http://127.0.0.1:8000",
+    "dataset": "D:\\桌面\\agent开发计划\\fastapi-demo\\xiwu\\backend\\evaluation\\test_cases.json",
+    "total_cases_after_filter": 3,
+    "executed_cases": 3,
+    "skipped_write_cases": 0,
+    "api_errors": 0,
+    "tool_selection": {
+      "exact_match_count": 3,
+      "evaluated_cases": 3,
+      "exact_match_accuracy": 1.0,
+      "tool_precision_micro": 1.0,
+      "tool_recall_micro": 1.0,
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "cases_expected_to_use_tools": 3,
+      "cases_expected_no_tool": 0
+    },
+    "retrieval": {
+      "baseline_vector": {
+        "probed": 0,
+        "nonempty_count": 0,
+        "nonempty_rate": null,
+        "labelled": 0,
+        "hit_count": 0,
+        "hit_rate": null
+      },
+      "hybrid": {
+        "probed": 0,
+        "nonempty_count": 0,
+        "nonempty_rate": null,
+        "labelled": 0,
+        "hit_count": 0,
+        "hit_rate": null
+      },
+      "note": "hit_rate 仅统计在 test_cases.json 中填写了 retrieval_expect 的用例；baseline_vector 为旧版纯向量 Top-3，hybrid 为向量+BM25 融合重排。",
+      "probe_import_error": null,
+      "probe_skipped": false
+    },
+    "latency": {
+      "chat_end_to_end": {
+        "count": 3,
+        "avg_ms": 2283.36,
+        "median_ms": 2153.15,
+        "p95_ms": 2584.9,
+        "max_ms": 2584.9
+      },
+      "rag_retrieval_probe": {
+        "count": 0,
+        "avg_ms": null,
+        "median_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "S01",
+      "category": "schedule",
+      "question": "帮我查询今天的课表。",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2584.9,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "今天（2026-12-22）的课表如下：\n\n| 日期 | 节次 | 课程 | 地点 |\n|---|---|---|---|\n| 2026-12-22 | 1-2节 | 数据结构 | A408 |\n| 2026-12-22 | 5-6节 | 高等数学 | S332 |\n\n今天共有 2 门课。",
+      "error": ""
+    },
+    {
+      "id": "S02",
+      "category": "schedule",
+      "question": "我明天有哪些课？",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2112.03,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "明天（2026-12-23，周三）你共有 4 节课：\n\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 线性代数 | D105 |\n| 3-4节 | 大学英语 | A202 |\n| 5-6节 | 大学英语 | S332 |\n| 7-8节 | 数据结构 | D105 |\n\n注意：大学英语当天有两个时段，地点不同（A202 和 S332），请留意别走错教室。",
+      "error": ""
+    },
+    {
+      "id": "S03",
+      "category": "schedule",
+      "question": "查一下这周三我有什么课程。",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2153.15,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "这周三（2026-12-23）你共有 4 节课程安排：\n\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 线性代数 | D105 |\n| 3-4节 | 大学英语 | A202 |\n| 5-6节 | 大学英语 | S332 |\n| 7-8节 | 数据结构 | D105 |\n\n注意：大学英语当天有两节，地点不同（3-4节在 A202，5-6节在 S332），别走错教室。",
+      "error": ""
+    }
+  ]
+}

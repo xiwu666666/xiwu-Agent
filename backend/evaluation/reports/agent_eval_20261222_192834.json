@@ -1,0 +1,1029 @@
+{
+  "summary": {
+    "created_at": "2026-12-22T19:28:34+08:00",
+    "base_url": "http://127.0.0.1:8000",
+    "dataset": "D:\\桌面\\agent开发计划\\fastapi-demo\\xiwu\\backend\\evaluation\\test_cases.json",
+    "total_cases_after_filter": 40,
+    "executed_cases": 35,
+    "skipped_write_cases": 5,
+    "api_errors": 0,
+    "tool_selection": {
+      "exact_match_count": 34,
+      "evaluated_cases": 35,
+      "exact_match_accuracy": 0.9714,
+      "tool_precision_micro": 0.9615,
+      "tool_recall_micro": 1.0,
+      "true_positive": 25,
+      "false_positive": 1,
+      "false_negative": 0,
+      "cases_expected_to_use_tools": 25,
+      "cases_expected_no_tool": 10
+    },
+    "retrieval": {
+      "baseline_vector": {
+        "probed": 15,
+        "nonempty_count": 15,
+        "nonempty_rate": 1.0,
+        "labelled": 0,
+        "hit_count": 0,
+        "hit_rate": null
+      },
+      "hybrid": {
+        "probed": 15,
+        "nonempty_count": 15,
+        "nonempty_rate": 1.0,
+        "labelled": 0,
+        "hit_count": 0,
+        "hit_rate": null
+      },
+      "note": "hit_rate 仅统计在 test_cases.json 中填写了 retrieval_expect 的用例；baseline_vector 为旧版纯向量 Top-3，hybrid 为向量+BM25 融合重排。",
+      "probe_import_error": null,
+      "probe_skipped": false
+    },
+    "latency": {
+      "chat_end_to_end": {
+        "count": 35,
+        "avg_ms": 3014.7,
+        "median_ms": 2887.94,
+        "p95_ms": 4408.95,
+        "max_ms": 5332.91
+      },
+      "rag_retrieval_probe": {
+        "count": 30,
+        "avg_ms": 1178.92,
+        "median_ms": 1158.94,
+        "p95_ms": 1325.84,
+        "max_ms": 1423.79
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "S01",
+      "category": "schedule",
+      "question": "帮我查询今天的课表。",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2334.39,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "今天（2026-12-22）的课表如下：\n\n| 日期 | 节次 | 课程 | 地点 |\n|---|---|---|---|\n| 2026-12-22 | 1-2节 | 数据结构 | A408 |\n| 2026-12-22 | 5-6节 | 高等数学 | S332 |\n\n今天共有 2 门课程。",
+      "error": ""
+    },
+    {
+      "id": "S02",
+      "category": "schedule",
+      "question": "我明天有哪些课？",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2260.24,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "明天（2026-12-23，周三）你共有 4 节课：\n\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 线性代数 | D105 |\n| 3-4节 | 大学英语 | A202 |\n| 5-6节 | 大学英语 | S332 |\n| 7-8节 | 数据结构 | D105 |\n\n注意：大学英语当天有两个不同地点的时段（3-4节在 A202，5-6节在 S332），别走错教室。",
+      "error": ""
+    },
+    {
+      "id": "S03",
+      "category": "schedule",
+      "question": "查一下这周三我有什么课程。",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2434.58,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "这周三（2026-12-23）你共有 4 门课程：\n\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 线性代数 | D105 |\n| 3-4节 | 大学英语 | A202 |\n| 5-6节 | 大学英语 | S332 |\n| 7-8节 | 数据结构 | D105 |\n\n注意：大学英语当天有两个时段，地点不同（3-4节在 A202，5-6节在 S332），请留意别走错教室。",
+      "error": ""
+    },
+    {
+      "id": "S04",
+      "category": "schedule",
+      "question": "请把我本周的课程安排列出来。",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2970.77,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "以下是本周（2026-12-21 周一 至 2026-12-27 周日）的课程安排，按日期和节次排序：\n\n**2026-12-21（周一）**\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 数据结构 | B208 |\n| 3-4节 | 高等数学 | A408 |\n\n**2026-12-22（周二）**\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 数据结构 | A408 |\n| 5-6节 | 高等数学 | S332 |\n\n**2026-12-23（周三）**\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 线性代数 | D105 |\n| 3-4节 | 大学英语 | A202 |\n| 5-6节 | 大学英语 | S332 |\n| 7-8节 | 数据结构 | D105 |\n\n**2026-12-24（周四）**：无课程安排\n\n**2026-12-25（周五）**\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 线性代数 | S332 |\n| 3-4节 | 大学英语 | D105 |\n\n**2026-12-26（周六）**\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 数据结构 | A202 |\n\n**2026-12-27（周日）**\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 5-6节 | 高等数学 | B208 |\n\n本周共 12 次课。另外，课表中还有 2026-12-28（下周一）1-2节 线性代数（A408），不属于本周，供参考。",
+      "error": ""
+    },
+    {
+      "id": "S05",
+      "category": "schedule",
+      "question": "我下周一上午有课吗？",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2644.96,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "下周一（2026-12-28）上午你有课：\n\n| 日期 | 节次 | 课程 | 地点 |\n|---|---|---|---|\n| 2026-12-28 | 1-2节 | 线性代数 | A408 |\n\n其余上午时段没有课程安排。",
+      "error": ""
+    },
+    {
+      "id": "S06",
+      "category": "schedule",
+      "question": "查查 2026-12-23 的课表。",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2203.61,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "2026-12-23（周三）的课表如下，共 4 节：\n\n| 节次 | 课程 | 地点 |\n|---|---|---|\n| 1-2节 | 线性代数 | D105 |\n| 3-4节 | 大学英语 | A202 |\n| 5-6节 | 大学英语 | S332 |\n| 7-8节 | 数据结构 | D105 |\n\n注意：大学英语当天有两节，地点不同（3-4节在 A202，5-6节在 S332），别走错教室。",
+      "error": ""
+    },
+    {
+      "id": "S07",
+      "category": "schedule",
+      "question": "这周五我在哪个教室上课？",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2507.0,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "本周五是 2026-12-25，你当天有两门课：\n\n| 日期 | 节次 | 课程 | 地点 |\n|---|---|---|---|\n| 2026-12-25 | 1-2节 | 线性代数 | S332 |\n| 2026-12-25 | 3-4节 | 大学英语 | D105 |\n\n所以两节课的教室分别是 **S332**（1-2节）和 **D105**（3-4节）。",
+      "error": ""
+    },
+    {
+      "id": "S08",
+      "category": "schedule",
+      "question": "列出我的全部课程安排，按日期和节次排序。",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2887.94,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "以下是你的全部课程安排，共 13 条，已按日期和节次排序：\n\n| 日期 | 节次 | 课程 | 地点 |\n|---|---|---|---|\n| 2026-12-21（周一） | 1-2节 | 数据结构 | B208 |\n| 2026-12-21（周一） | 3-4节 | 高等数学 | A408 |\n| 2026-12-22（周二） | 1-2节 | 数据结构 | A408 |\n| 2026-12-22（周二） | 5-6节 | 高等数学 | S332 |\n| 2026-12-23（周三） | 1-2节 | 线性代数 | D105 |\n| 2026-12-23（周三） | 3-4节 | 大学英语 | A202 |\n| 2026-12-23（周三） | 5-6节 | 大学英语 | S332 |\n| 2026-12-23（周三） | 7-8节 | 数据结构 | D105 |\n| 2026-12-25（周五） | 1-2节 | 线性代数 | S332 |\n| 2026-12-25（周五） | 3-4节 | 大学英语 | D105 |\n| 2026-12-26（周六） | 1-2节 | 数据结构 | A202 |\n| 2026-12-27（周日） | 5-6节 | 高等数学 | B208 |\n| 2026-12-28（周一） | 1-2节 | 线性代数 | A408 |\n\n需要我帮你整理某一天或某一周的安排吗？",
+      "error": ""
+    },
+    {
+      "id": "S09",
+      "category": "schedule",
+      "question": "今天下午有几节课？",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2231.69,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "今天（2026-12-22）你共有 2 节课：\n\n| 日期 | 节次 | 课程 | 地点 |\n|---|---|---|---|\n| 2026-12-22 | 1-2节 | 数据结构 | A408 |\n| 2026-12-22 | 5-6节 | 高等数学 | S332 |\n\n其中**下午只有 1 节**：5-6节的高等数学，地点 S332。上午 1-2节还有一节数据结构（A408）。",
+      "error": ""
+    },
+    {
+      "id": "S10",
+      "category": "schedule",
+      "question": "帮我看看周末有没有课。",
+      "status": "passed",
+      "expected_tools": [
+        "get_my_schedules"
+      ],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2490.47,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "本周末（2026-12-26 周六、2026-12-27 周日）你有 2 门课：\n\n| 日期 | 节次 | 课程 | 地点 |\n|---|---|---|---|\n| 2026-12-26（周六） | 1-2节 | 数据结构 | A202 |\n| 2026-12-27（周日） | 5-6节 | 高等数学 | B208 |\n\n两天各有一门课，注意别错过。",
+      "error": ""
+    },
+    {
+      "id": "R01",
+      "category": "docs",
+      "question": "请根据已上传的课程资料，说明本课程的课程目标是什么？",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3452.51,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "03_实验实践与实验报告.docx",
+          "04_课程周历与答疑.pdf"
+        ],
+        "matched": null,
+        "latency_ms": 1136.0
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf",
+          "03_实验实践与实验报告.docx"
+        ],
+        "matched": null,
+        "latency_ms": 1325.84
+      },
+      "answer": "根据已上传的《人工智能导论》课程大纲（source: 01_课程大纲.md），本课程的课程目标共有 4 条：\n\n1. 理解人工智能的基本概念、发展历史与典型应用。\n2. 掌握搜索算法、知识表示、推理、机器学习基础等核心方法。\n3. 能够使用 Python 完成小型智能体、分类实验和简单 RAG 检索实验。\n4. 具备人工智能伦理、数据安全与学术诚信意识。\n\n以上内容来自课程大纲文档，如需了解考核方式或先修要求，我也可以继续帮你检索。",
+      "error": ""
+    },
+    {
+      "id": "R02",
+      "category": "docs",
+      "question": "课程资料中对教学内容和教学重点是如何安排的？",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3756.17,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md"
+        ],
+        "matched": null,
+        "latency_ms": 1093.65
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1095.32
+      },
+      "answer": "根据课程资料，教学内容和教学重点的安排如下：\n\n**教学内容（按章节安排）**（source: 01_课程大纲.md）\n- 第1章 绪论\n- 第2章 搜索\n- 第3章 知识表示\n- 第4章 推理\n- 第5章 机器学习基础\n- 第6章 神经网络\n- 第7章 自然语言处理\n- 第8章 Agent 与综合应用\n\n**教学重点**（source: 01_课程大纲.md）\n- 搜索算法\n- 知识表示与推理\n- 监督学习与模型评估\n- Agent 工具调用与综合应用\n\n**补充：教学进度（按周）**（source: 04_课程周历与答疑.pdf）\n- 第1周：绪论\n- 第2-3周：搜索算法\n- 第4-5周：知识表示与推理\n- 第6-7周：机器学习基础\n- 第8周：期中测验\n- 第9-10周：神经网络\n- 第11-12周：自然语言处理\n- 第13-14周：Agent 与综合应用\n- 第15周：课程项目展示\n- 第16周：期末复习\n\n另外，资料中还列出了**教学难点**：概率推理、模型评估与过拟合判断、多步 Agent 任务中的异常处理（source: 01_课程大纲.md）。期末考试重点章节与上述教学重点一致（第2、3、5、8章），第6-7章考查基础概念（source: 04_课程周历与答疑.pdf）。",
+      "error": ""
+    },
+    {
+      "id": "R03",
+      "category": "docs",
+      "question": "请检索课程考核方式及平时成绩、期末成绩的构成比例。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3986.69,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md"
+        ],
+        "matched": null,
+        "latency_ms": 1087.6
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md"
+        ],
+        "matched": null,
+        "latency_ms": 1186.18
+      },
+      "answer": "根据课程资料《人工智能导论》考核、作业与缺勤规定（source: 02_考核作业与缺勤规定.txt），考核方式与成绩构成如下：\n\n**总评成绩构成**\n- 平时成绩占 **40%**\n- 期末成绩占 **60%**\n- 计算公式：总评成绩 = 平时成绩 × 40% + 期末成绩 × 60%\n\n**平时成绩内部构成（占平时成绩的 40%）**\n- 平时作业 20%\n- 实验 15%\n- 课堂参与 5%\n\n**补充：课程项目/大作业评分标准**\n- 需求与方案 20%\n- 实现与正确性 30%\n- 测试与可复现性 20%\n- 文档与报告 15%\n- 展示与答辩 15%\n\n另外，该规定还提到：无故缺勤 3 次，平时成绩记 0 分；平时作业迟交每天扣 5%，超过 3 天不再接收。如需了解其他细节（如作业格式、请假流程），可以再问我。",
+      "error": ""
+    },
+    {
+      "id": "R04",
+      "category": "docs",
+      "question": "课程资料里对平时作业的提交格式有什么要求？",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3519.1,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "03_实验实践与实验报告.docx",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1121.82
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "03_实验实践与实验报告.docx",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1175.74
+      },
+      "answer": "根据课程资料《人工智能导论》考核、作业与缺勤规定（source: 02_考核作业与缺勤规定.txt），平时作业的提交格式要求如下：\n\n**文件格式与命名**\n- 统一提交 PDF 文件\n- 文件名格式：`学号_姓名_作业X.pdf`\n\n**页面要求**\n- A4 纸\n- 正文小四号字，1.5 倍行距\n- 首页写明姓名、学号和作业名称\n\n**提交方式与时间**\n- 提交到课程平台，截止时间为截止日 23:59 前\n- 迟交每天扣 5%，超过 3 天不再接收\n\n另外提醒：资料中还有学术诚信规定，引用他人代码、论文、网页或教材内容必须注明来源，违反者该次作业记 0 分。",
+      "error": ""
+    },
+    {
+      "id": "R05",
+      "category": "docs",
+      "question": "这门课的期末考试范围包括哪些章节？请按课程资料回答。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3679.09,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1117.19
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1171.32
+      },
+      "answer": "根据课程资料《人工智能导论》课程周历与答疑说明（source: 04_课程周历与答疑.pdf）：\n\n**期末考试范围：第 1 章至第 8 章**\n\n- **重点章节**：第 2 章 搜索、第 3 章 知识表示、第 5 章 机器学习基础、第 8 章 Agent 与综合应用\n- **第 6-7 章**：考查基础概念\n- **不列入考试范围**：第 9 章 扩展阅读\n\n另外，资料中提到第 16 周为期末考试周，第 16 周周二增加一次考前答疑，答疑时间为每周三 14:00-16:00（线上会议室 AI-101）。",
+      "error": ""
+    },
+    {
+      "id": "R06",
+      "category": "docs",
+      "question": "请查找课程大纲中对先修知识或学习基础的要求。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3714.41,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1122.88
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1256.22
+      },
+      "answer": "根据《人工智能导论》课程大纲（source: 01_课程大纲.md）中“二、先修知识或学习基础”一节，学习本课程需要具备：\n\n- Python 程序设计基础\n- 线性代数基础\n- 概率论与数理统计基础\n- 不要求先修深度学习课程\n\n以上是该大纲中关于先修知识或学习基础的明确要求。",
+      "error": ""
+    },
+    {
+      "id": "R07",
+      "category": "docs",
+      "question": "课程资料里有没有实验或实践环节？具体要求是什么？",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3948.28,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "03_实验实践与实验报告.docx",
+          "01_课程大纲.md",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1157.46
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "03_实验实践与实验报告.docx",
+          "01_课程大纲.md",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1226.34
+      },
+      "answer": "有，课程资料中明确安排了实验环节。根据检索到的片段：\n\n**实验安排（来源：03_实验实践与实验报告.docx）**\n《人工智能导论》共安排 4 次实验：\n1. 实验1：Python 环境与搜索算法\n2. 实验2：知识表示与推理\n3. 实验3：机器学习分类\n4. 实验4：Agent 工具调用与 RAG 检索\n\n**具体要求**\n- 每次实验 2 学时，要求**独立完成代码与实验报告**；允许讨论思路，但代码需自己实现。\n- 实验报告需包含：实验目的、实验环境、实验方法、实验步骤、实验结果、问题与总结。\n- 报告提交格式为 PDF，文件名格式：`学号_姓名_实验X.pdf`。\n- 代码打包为 zip，包含 README 说明运行方式。\n- 提交截止时间为**实验后一周内**。\n\n**学术诚信（来源：02_考核作业与缺勤规定.txt）**\n禁止抄袭、代写、伪造实验数据和篡改结果；引用他人代码、论文、网页或教材内容必须注明来源。违反者该次作业或实验记 0 分，并按学校相关规定上报处理。\n\n另外，课程大纲（来源：01_课程大纲.md）也提到课程目标包括“能够使用 Python 完成小型智能体、分类实验和简单 RAG 检索实验”，与上述实验安排一致。\n\n如需了解某次实验的具体内容或评分细则，可以再告诉我，我再检索资料确认。",
+      "error": ""
+    },
+    {
+      "id": "R08",
+      "category": "docs",
+      "question": "请从上传资料中查出课程教材名称和参考书目。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3321.86,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1129.51
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1145.56
+      },
+      "answer": "根据上传的课程资料，教材与参考书目如下（来源：01_课程大纲.md）：\n\n**教材**\n- 《人工智能导论》（第3版），示例出版社\n\n**参考书**\n1. 《人工智能：一种现代方法》\n2. 《机器学习》，周志华\n3. 《深度学习》，Goodfellow 等\n\n以上信息出自《人工智能导论》课程大纲的“四、教材名称和参考书目”部分。",
+      "error": ""
+    },
+    {
+      "id": "R09",
+      "category": "docs",
+      "question": "课程缺勤、请假或迟到的规定是什么？",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3840.99,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "02_考核作业与缺勤规定.txt",
+          "03_实验实践与实验报告.docx"
+        ],
+        "matched": null,
+        "latency_ms": 1175.67
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "02_考核作业与缺勤规定.txt",
+          "04_课程周历与答疑.pdf"
+        ],
+        "matched": null,
+        "latency_ms": 1119.2
+      },
+      "answer": "根据课程资料《人工智能导论》考核、作业与缺勤规定（来源：02_考核作业与缺勤规定.txt），缺勤、请假或迟到的规定如下：\n\n1. 缺勤需提前通过邮件请假，并附相关证明。\n2. 病假可在事后 3 天内补交证明。\n3. 迟到 15 分钟以上记迟到一次。\n4. 无故缺勤 3 次，平时成绩记 0 分。\n5. 请假不扣分，但需自行补课并完成作业。\n\n以上内容来自检索到的课程资料片段；如需确认是否适用于其他课程，建议查看对应课程的资料。",
+      "error": ""
+    },
+    {
+      "id": "R10",
+      "category": "docs",
+      "question": "请检索课程项目或大作业的评分标准。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3970.43,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf"
+        ],
+        "matched": null,
+        "latency_ms": 1312.17
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "02_考核作业与缺勤规定.txt",
+          "04_课程周历与答疑.pdf"
+        ],
+        "matched": null,
+        "latency_ms": 1423.79
+      },
+      "answer": "已检索到课程项目或大作业的评分标准，来源为《人工智能导论》考核、作业与缺勤规定（02_考核作业与缺勤规定.txt）：\n\n**课程项目或大作业评分标准：**\n| 评分项 | 占比 |\n|---|---|\n| 需求与方案 | 20% |\n| 实现与正确性 | 30% |\n| 测试与可复现性 | 20% |\n| 文档与报告 | 15% |\n| 展示与答辩 | 15% |\n\n补充信息（同一份资料，来源：02_考核作业与缺勤规定.txt）：\n- 学术诚信：禁止抄袭、代写、伪造实验数据和篡改结果；引用他人代码、论文、网页或教材内容必须注明来源，违反者该次作业或实验记 0 分并上报处理。\n- 平时作业统一提交 PDF，文件名格式为“学号_姓名_作业X.pdf”，截止时间为截止日 23:59 前，迟交每天扣 5%，超过 3 天不再接收。\n\n另外，课程周历（来源：04_课程周历与答疑.pdf）显示第 15 周为课程项目展示与项目答辩，可据此安排进度。",
+      "error": ""
+    },
+    {
+      "id": "R11",
+      "category": "docs",
+      "question": "请按上传讲义中的原文，解释其中一个核心概念的定义和适用范围。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 4408.95,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "01_课程大纲.md",
+          "03_实验实践与实验报告.docx"
+        ],
+        "matched": null,
+        "latency_ms": 1160.42
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "01_课程大纲.md",
+          "01_课程大纲.md",
+          "04_课程周历与答疑.pdf"
+        ],
+        "matched": null,
+        "latency_ms": 1295.7
+      },
+      "answer": "根据检索到的课程资料，其中明确给出原文定义的核心概念是 **Agent**：\n\n**定义（原文）**\n> Agent 是能够感知环境、根据目标选择动作，并通过执行结果调整后续行为的系统。\n> —— source: 01_课程大纲.md\n\n**适用范围（原文）**\n> 适用范围：需要多步决策、工具调用或与环境交互的任务。\n> 不适用范围：只需单次分类、固定规则输出或简单文本生成的场景。\n> —— source: 01_课程大纲.md\n\n另外，实验实践文档中有一处表述略有差异的补充版本：\n> 适用范围：需要多步决策、工具调用、检索增强或与环境交互的任务。\n> 不适用范围：只需单次分类、固定规则输出或简单问答的任务。\n> —— source: 03_实验实践与实验报告.docx\n\n两份资料的定义一致，适用范围表述略有不同（实验文档多了“检索增强”，不适用范围写的是“简单问答”而非“简单文本生成”）。如果你需要，我可以再检索其他概念（如搜索算法、知识表示、过拟合等）的原文定义。",
+      "error": ""
+    },
+    {
+      "id": "R12",
+      "category": "docs",
+      "question": "资料中有没有课程周历或教学进度安排？请总结关键节点。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 4329.17,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1144.17
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1308.56
+      },
+      "answer": "有，资料中包含《人工智能导论》的课程周历与教学进度安排。\n\n**教学进度（按周）**\n- 第 1 周：绪论\n- 第 2–3 周：搜索算法\n- 第 4–5 周：知识表示与推理\n- 第 6–7 周：机器学习基础\n- 第 8 周：期中测验\n- 第 9–10 周：神经网络\n- 第 11–12 周：自然语言处理\n- 第 13–14 周：Agent 与综合应用\n- 第 15 周：课程项目展示\n- 第 16 周：期末复习\n\n**关键节点**\n- 第 4 周：提交作业 1\n- 第 8 周：期中测验\n- 第 12 周：提交实验 3 报告\n- 第 15 周：项目答辩\n- 第 16 周：期末考试\n\n**其他相关安排**\n- 答疑：每周三 14:00–16:00，线上会议室 AI-101，也可提前邮件预约（ai101@example.edu）\n- 第 16 周周二增加一次考前答疑\n- 期末考试范围：第 1 章至第 8 章；重点为第 2 章搜索、第 3 章知识表示、第 5 章机器学习基础、第 8 章 Agent 与综合应用；第 6–7 章考查基础概念；第 9 章扩展阅读不列入考试范围\n\n来源：04_课程周历与答疑.pdf（周历、关键节点、答疑与考试范围）；01_课程大纲.md（章节对应关系）。\n\n注：资料中只给出“第几周”，未标注具体日期，如需换算成日历日期请告诉我学期起始周。",
+      "error": ""
+    },
+    {
+      "id": "R13",
+      "category": "docs",
+      "question": "请从上传的课程文件中找出实验报告的格式和提交要求。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3914.34,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "03_实验实践与实验报告.docx",
+          "02_考核作业与缺勤规定.txt",
+          "04_课程周历与答疑.pdf"
+        ],
+        "matched": null,
+        "latency_ms": 1180.25
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "03_实验实践与实验报告.docx",
+          "02_考核作业与缺勤规定.txt",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1172.68
+      },
+      "answer": "根据检索到的课程资料，实验报告的格式和提交要求如下（来源：`03_实验实践与实验报告.docx`）：\n\n**报告内容需包含：**\n- 实验目的\n- 实验环境\n- 实验方法\n- 实验步骤\n- 实验结果\n- 问题与总结\n\n**提交要求：**\n- 报告提交格式为 **PDF**，文件名格式：`学号_姓名_实验X.pdf`\n- 代码打包为 **zip**，并包含 README 说明运行方式\n- 提交截止时间为**实验后一周内**\n\n**补充说明（同文件）：** 本课程共安排 4 次实验（Python 环境与搜索算法、知识表示与推理、机器学习分类、Agent 工具调用与 RAG 检索），每次 2 学时，要求独立完成代码与实验报告；允许讨论思路，但代码需自己实现。\n\n另外，`02_考核作业与缺勤规定.txt` 中提到学术诚信要求：禁止抄袭、代写、伪造实验数据和篡改结果，引用他人代码、论文、网页或教材内容必须注明来源，违反者该次作业或实验记 0 分并上报处理。",
+      "error": ""
+    },
+    {
+      "id": "R14",
+      "category": "docs",
+      "question": "课程资料对于学术诚信、抄袭或引用有什么规定？",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3836.7,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "02_考核作业与缺勤规定.txt",
+          "01_课程大纲.md"
+        ],
+        "matched": null,
+        "latency_ms": 1114.2
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "02_考核作业与缺勤规定.txt",
+          "02_考核作业与缺勤规定.txt",
+          "01_课程大纲.md"
+        ],
+        "matched": null,
+        "latency_ms": 1195.43
+      },
+      "answer": "根据课程资料，学术诚信、抄袭与引用方面的规定如下（来源：02_考核作业与缺勤规定.txt）：\n\n**五、学术诚信、抄袭与引用规定**\n- 禁止抄袭、代写、伪造实验数据和篡改结果。\n- 引用他人代码、论文、网页或教材内容必须注明来源。\n- 违反学术诚信要求者，该次作业或实验记 0 分，并按学校相关规定上报处理。\n\n此外，《人工智能导论》课程大纲（来源：01_课程大纲.md）在课程目标中也提到要“具备人工智能伦理、数据安全与学术诚信意识”，但未列出更细的条款。如需了解学校层面的具体处理办法，资料中没有相关内容，建议咨询授课教师或教务部门。",
+      "error": ""
+    },
+    {
+      "id": "R15",
+      "category": "docs",
+      "question": "请检索课程资料中关于答疑时间、答疑方式或教师联系方式的说明。",
+      "status": "passed",
+      "expected_tools": [
+        "search_course_docs"
+      ],
+      "actual_tools": [
+        "search_course_docs"
+      ],
+      "tool_exact_match": true,
+      "chat_latency_ms": 3789.39,
+      "retrieval": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1099.55
+      },
+      "retrieval_baseline": {
+        "ok": true,
+        "item_count": 3,
+        "sources": [
+          "04_课程周历与答疑.pdf",
+          "01_课程大纲.md",
+          "02_考核作业与缺勤规定.txt"
+        ],
+        "matched": null,
+        "latency_ms": 1117.31
+      },
+      "answer": "检索到以下关于答疑与教师联系方式的信息：\n\n**《人工智能导论》（AI-101）**\n\n- **答疑时间**：每周三 14:00-16:00\n- **答疑方式**：线上会议室 AI-101，也可提前通过邮件预约\n- **教师邮箱**：ai101@example.edu（授课教师：张老师）\n- **补充**：第 16 周周二增加一次考前答疑\n\n来源：`04_课程周历与答疑.pdf`、`01_课程大纲.md`\n\n注：以上内容来自检索到的资料片段，具体安排如有变动，建议以课程通知为准。",
+      "error": ""
+    },
+    {
+      "id": "W01",
+      "category": "write",
+      "question": "请帮我制定一份本周复习计划，并保存到我的学习计划中。",
+      "status": "skipped_write_test",
+      "expected_tools": [
+        "save_study_plan"
+      ],
+      "actual_tools": [],
+      "tool_exact_match": null,
+      "chat_latency_ms": null,
+      "retrieval": null,
+      "answer": "",
+      "error": "写入类用例默认跳过；使用 --include-write-tests 显式启用"
+    },
+    {
+      "id": "W02",
+      "category": "write",
+      "question": "结合期末考试准备情况，生成一个 7 天学习安排并记录下来。",
+      "status": "skipped_write_test",
+      "expected_tools": [
+        "save_study_plan"
+      ],
+      "actual_tools": [],
+      "tool_exact_match": null,
+      "chat_latency_ms": null,
+      "retrieval": null,
+      "answer": "",
+      "error": "写入类用例默认跳过；使用 --include-write-tests 显式启用"
+    },
+    {
+      "id": "W03",
+      "category": "write",
+      "question": "帮我安排每天 2 小时的英语复习计划，确认后直接存下来。",
+      "status": "skipped_write_test",
+      "expected_tools": [
+        "save_study_plan"
+      ],
+      "actual_tools": [],
+      "tool_exact_match": null,
+      "chat_latency_ms": null,
+      "retrieval": null,
+      "answer": "",
+      "error": "写入类用例默认跳过；使用 --include-write-tests 显式启用"
+    },
+    {
+      "id": "W04",
+      "category": "write",
+      "question": "请制定一份数据结构课程的错题复习计划，并保存。",
+      "status": "skipped_write_test",
+      "expected_tools": [
+        "save_study_plan"
+      ],
+      "actual_tools": [],
+      "tool_exact_match": null,
+      "chat_latency_ms": null,
+      "retrieval": null,
+      "answer": "",
+      "error": "写入类用例默认跳过；使用 --include-write-tests 显式启用"
+    },
+    {
+      "id": "W05",
+      "category": "write",
+      "question": "给我做一个从今天开始的两周备考计划，保存到学习计划。",
+      "status": "skipped_write_test",
+      "expected_tools": [
+        "save_study_plan"
+      ],
+      "actual_tools": [],
+      "tool_exact_match": null,
+      "chat_latency_ms": null,
+      "retrieval": null,
+      "answer": "",
+      "error": "写入类用例默认跳过；使用 --include-write-tests 显式启用"
+    },
+    {
+      "id": "N01",
+      "category": "no_tool",
+      "question": "你好，简单介绍一下你能做什么。",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 1908.62,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "你好！我是校园课程智能助手，主要能帮你做这些事：\n\n1. **查课表**：查询你某一天或某一周的课程安排，包括日期、节次、课程名称和上课地点。\n2. **查课程资料**：在已上传的课程资料中检索规定、讲义、说明等内容，并标明出处。\n3. **制定学习计划**：根据你的需求帮你规划学习安排；如果你明确要求“保存”，我可以把计划存到你的学习计划里。\n\n需要说明的是：我只能查询你本人的课表，无法实时查询天气、新闻等外部信息；课程资料方面也只依据已上传的内容回答。\n\n有什么想查的，直接告诉我就行～",
+      "error": ""
+    },
+    {
+      "id": "N02",
+      "category": "no_tool",
+      "question": "谢谢你，今天先到这里。",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 1072.99,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "不客气，今天先到这里。之后有课表查询或课程资料方面的问题，随时来找我。祝你今天顺利！",
+      "error": ""
+    },
+    {
+      "id": "N03",
+      "category": "no_tool",
+      "question": "什么是人工智能 Agent？请用简单的话解释。",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2324.59,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "人工智能 Agent（智能体）可以理解为一个“会自己动手办事的 AI”。\n\n简单来说，普通的 AI 更像一个“问答机”：你问它，它回答。而 Agent 则更像一个“助手”：你给它一个目标，它会自己想办法完成。具体来说，它通常具备这几个特点：\n\n1. **能理解目标**：你告诉它“帮我订明天去北京的机票”，它明白你要做什么。\n2. **会拆解步骤**：它会把任务分成几步，比如查航班、比价格、下单。\n3. **能调用工具**：它可以查网页、用计算器、发邮件、操作软件等，而不只是“说”。\n4. **会看结果再调整**：如果某一步失败了，它会根据反馈换个方法再试。\n5. **有一定自主性**：不需要你每一步都指挥，它能自己推进。\n\n打个比方：普通 AI 像一本会说话的百科全书，Agent 像一个能帮你跑腿、会用各种工具的助理。\n\n需要注意的是，Agent 的能力取决于它能用哪些工具、以及设计得好不好，并不是所有叫“Agent”的产品都真的能自主完成复杂任务。\n\n如果你想了解某个具体的 Agent 产品，或者它和课程内容的关系，可以再告诉我。",
+      "error": ""
+    },
+    {
+      "id": "N04",
+      "category": "no_tool",
+      "question": "帮我制定一个三天的高效复习计划，但先不要保存。",
+      "status": "tool_mismatch",
+      "expected_tools": [],
+      "actual_tools": [
+        "get_my_schedules"
+      ],
+      "tool_exact_match": false,
+      "chat_latency_ms": 5332.91,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "根据你的课表，我梳理出你目前涉及的 4 门课程：**数据结构、大学英语、线性代数、高等数学**。\n\n今天是 2026-12-22（周二），接下来三天是 12-23（周三）、12-24（周四）、12-25（周五）。其中：\n- **12-23（周三）**：线性代数(1-2节)、大学英语(3-4节)、大学英语(5-6节)、数据结构(7-8节) —— 课很满\n- **12-24（周四）**：无课\n- **12-25（周五）**：线性代数(1-2节)、大学英语(3-4节)\n\n---\n\n## 三天高效复习计划（12-23 至 12-25）\n\n### 📅 第一天：12-23（周三）—— 跟课为主，碎片复习\n当天课程密集，以**课堂跟紧 + 课后即时巩固**为主：\n- **1-2节 线性代数**（D105）：课上记重点，课后 30 分钟整理笔记\n- **3-4节 & 5-6节 大学英语**（A202 / S332）：课后背当堂词汇与句型\n- **7-8节 数据结构**（D105）：课后梳理当天知识点，做 1-2 道对应练习\n- **晚间（约 1.5 小时）**：回顾当天四门课笔记，标记不懂的地方，为后两天定重点\n\n### 📅 第二天：12-24（周四）—— 无课，主攻薄弱环节\n全天可自主安排，建议**分块深度学习 + 主动回忆**：\n- **上午（2.5 小时）**：高等数学 —— 集中攻克难点，做典型题\n- **下午（2.5 小时）**：数据结构 —— 算法/代码练习，手写伪代码\n- **傍晚（1 小时）**：线性代数 —— 矩阵、行列式等核心计算题\n- **晚间（1 小时）**：大学英语 —— 词汇 + 阅读/听力\n- 每 50 分钟休息 10 分钟，睡前用 10 分钟做**当日自测回忆**\n\n### 📅 第三天：12-25（周五）—— 查漏补缺 + 综合自测\n当天上午有课，下午和晚间做收尾：\n- **1-2节 线性代数**（S332）、**3-4节 大学英语**（D105）：课上重点听前一天没弄懂的部分\n- **下午（2 小时）**：四门课**错题回顾 + 综合自测**（每科做一套小测或整理错题本）\n- **晚间（1 小时）**：整理三天的知识框架图，查漏补缺，早休息\n\n---\n\n### 💡 高效复习小建议\n1. **主动回忆 > 反复阅读**：合上书自己复述/默写，效果更好\n2. **番茄工作法**：25-50 分钟专注 + 短休息\n3. **优先攻克薄弱点**：把时间花在不会的地方\n4. **睡前复习**：利用睡眠巩固记忆\n\n---\n\n需要我根据你的**薄弱科目**或**考试时间**再调整这个计划吗？如果之后想保存，告诉我一声即可（目前未保存）。",
+      "error": ""
+    },
+    {
+      "id": "N05",
+      "category": "no_tool",
+      "question": "写一段鼓励我备考的短句。",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 1897.23,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "备考的日子或许枯燥，但你现在翻过的每一页书、做过的每一道题，都在悄悄为未来的你铺路。别急着看结果，先把今天这一小步走稳——坚持本身就是一种了不起的能力。累了就歇一会儿，但别停下；你已经比昨天更靠近目标了。加油，你可以的！",
+      "error": ""
+    },
+    {
+      "id": "N06",
+      "category": "no_tool",
+      "question": "请解释番茄工作法是什么。",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2288.1,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "番茄工作法（Pomodoro Technique）是一种时间管理方法，由意大利人弗朗西斯科·西里洛（Francesco Cirillo）在20世纪80年代末提出，名称来自他当时使用的番茄形厨房计时器。\n\n**基本做法：**\n1. 选定一项要完成的任务；\n2. 设定一个计时器，通常为 25 分钟，这段时间称为一个“番茄钟”；\n3. 专注工作直到计时结束，中途不被打断；\n4. 计时结束后休息 5 分钟；\n5. 每完成 4 个番茄钟，进行一次较长的休息（通常 15–30 分钟）。\n\n**核心要点：**\n- **专注**：一个番茄钟内只做一件事，遇到干扰就记录下来，等这一轮结束后再处理；\n- **可量化**：用“完成了几个番茄钟”来衡量投入，而不是模糊的“学了一下午”；\n- **节奏感**：工作与休息交替，有助于维持注意力和减少疲劳；\n- **可调整**：25/5 分钟只是常见默认值，可以根据自己的任务性质调整时长。\n\n这个方法常用于学习、写作和编程等需要持续专注的场景。如果你想要一份结合你课表的番茄钟学习安排，可以告诉我，我可以帮你规划。",
+      "error": ""
+    },
+    {
+      "id": "N07",
+      "category": "no_tool",
+      "question": "什么是 RAG？用通俗语言解释。",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2372.45,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "RAG 是“检索增强生成”（Retrieval-Augmented Generation）的缩写，是一种让 AI 回答更可靠的技术思路。\n\n通俗地说，可以把它想成“开卷考试”：\n\n- **普通大模型**像闭卷考试，全靠训练时记住的内容答题，遇到没学过或记不清的内容，可能编造答案。\n- **RAG** 则像开卷考试：AI 在回答问题前，先去一个资料库（比如课程讲义、文档、知识库）里检索相关内容，再结合检索到的材料组织答案。\n\n基本流程是：\n\n1. **检索**：根据用户的问题，在资料库中找出最相关的片段。\n2. **增强**：把这些片段作为参考材料，和问题一起交给模型。\n3. **生成**：模型依据这些材料生成回答，并可以标注来源。\n\n好处是：答案更有依据、能引用最新或私有资料、减少“胡说八道”，而且资料更新后不用重新训练模型。\n\n局限是：检索不到相关内容时效果会打折扣，检索到的片段也可能不准确，所以仍需要判断材料是否真的支持结论。",
+      "error": ""
+    },
+    {
+      "id": "N08",
+      "category": "no_tool",
+      "question": "我应该如何整理自己的学习笔记？",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 2354.6,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "整理学习笔记的方法属于通用学习建议，我可以直接分享一些思路（不涉及你的课程数据）：\n\n**1. 先明确笔记的用途**\n- 是为了复习考试、写作业，还是长期积累？用途不同，详略程度不同。\n\n**2. 结构化记录**\n- 每节课/每个主题单独一节，标注**日期、课程名、主题**。\n- 用统一的层级：概念 → 定义 → 例子 → 疑问。\n- 关键结论用一句话概括，方便快速回顾。\n\n**3. 区分\"记下来\"和\"理解了\"**\n- 用自己的话复述，而不是照抄讲义。\n- 没听懂的地方单独标记（如\"？\"），课后优先解决。\n\n**4. 定期整理与回顾**\n- 每周花 15–20 分钟把零散笔记归并、补充。\n- 用间隔复习（如隔 1 天、3 天、1 周）回顾要点。\n\n**5. 建立索引**\n- 按课程或主题做目录/标签，方便查找。\n- 把易混淆的概念放在一起对比。\n\n如果你希望我结合你的**具体课表**帮你安排每周的笔记整理时间，可以告诉我，我可以查询你的课表来给出更贴合的建议。",
+      "error": ""
+    },
+    {
+      "id": "N09",
+      "category": "no_tool",
+      "question": "帮我写一个关于时间管理的简短建议。",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 1883.45,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "时间管理方面，给你几条简短建议：\n\n1. **先列清单，再排优先级**：每天开始前花 5 分钟写下当天要做的事，按“重要且紧急”排序，先做最重要的一件。\n2. **给任务估时并留缓冲**：为每项任务预估时间，并额外留出 20% 的余量，避免计划排得太满。\n3. **番茄工作法**：专注 25 分钟、休息 5 分钟，连续 4 个番茄钟后休息 15–30 分钟，减少分心。\n4. **一次只做一件事**：关掉不必要的通知，避免多任务切换带来的效率损耗。\n5. **固定时间处理杂事**：把回消息、查邮件等零碎事务集中到固定时段处理。\n6. **每天复盘 3 分钟**：回顾今天完成了什么、哪里被拖延，第二天做小幅调整。\n\n如果你需要，我也可以结合你的课表，帮你把学习时间安排进具体时段。",
+      "error": ""
+    },
+    {
+      "id": "N10",
+      "category": "no_tool",
+      "question": "你能处理哪些类型的问题？",
+      "status": "passed",
+      "expected_tools": [],
+      "actual_tools": [],
+      "tool_exact_match": true,
+      "chat_latency_ms": 1645.9,
+      "retrieval": null,
+      "retrieval_baseline": null,
+      "answer": "我可以帮你处理以下几类问题：\n\n1. **课表查询**：查询你某一天或某一周的课程安排，包括日期、节次、课程名称和上课地点。\n2. **课程资料检索**：检索已上传的课程资料内容，例如课程规定、讲义说明等，并标明来源。\n3. **学习计划**：帮你规划学习安排；如果你明确要求“保存”或“记录”，我可以把计划保存下来。\n4. **日常闲聊**：简单的问题我可以直接回答。\n\n需要说明的是：我无法实时查询天气、新闻等外部信息；课表和资料查询都只基于系统里的数据。你想先查点什么？",
+      "error": ""
+    }
+  ]
+}
