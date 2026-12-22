@@ -2,4 +2,20 @@
 .env.local
 .env.*.local
 .idea/
+
+backend/data/kb/*
+!backend/data/kb/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
 *.iml
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.vue text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
